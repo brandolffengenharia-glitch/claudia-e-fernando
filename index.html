@@ -33698,19 +33698,19 @@ else (typeof self !== 'undefined' ? self : this).MeshoptDecoder = MeshoptDecoder
  * SPDX-License-Identifier: MIT
  */
 </script>
-<script src="model1.js?v=20261217103712"></script>
-<script src="model2.js?v=20261217103712"></script>
-<script src="model3.js?v=20261217103712"></script>
-<script src="model4.js?v=20261217103712"></script>
-<script src="model5.js?v=20261217103712"></script>
-<script src="model6.js?v=20261217103712"></script>
-<script src="model7.js?v=20261217103712"></script>
-<script src="model8.js?v=20261217103712"></script>
-<script src="model9.js?v=20261217103712"></script>
-<script src="model10.js?v=20261217103712"></script>
-<script src="model11.js?v=20261217103712"></script>
-<script src="model12.js?v=20261217103712"></script>
-<script src="model13.js?v=20261217103712"></script>
+<script src="model1.js?v=20261217110828"></script>
+<script src="model2.js?v=20261217110828"></script>
+<script src="model3.js?v=20261217110828"></script>
+<script src="model4.js?v=20261217110828"></script>
+<script src="model5.js?v=20261217110828"></script>
+<script src="model6.js?v=20261217110828"></script>
+<script src="model7.js?v=20261217110828"></script>
+<script src="model8.js?v=20261217110828"></script>
+<script src="model9.js?v=20261217110828"></script>
+<script src="model10.js?v=20261217110828"></script>
+<script src="model11.js?v=20261217110828"></script>
+<script src="model12.js?v=20261217110828"></script>
+<script src="model13.js?v=20261217110828"></script>
 <script>
 const GLTFLoader = THREE.GLTFLoader;
 
@@ -33995,6 +33995,11 @@ loader.parse(buf, '', (gltf)=>{
     // Preserva a cor/material original do GLB quando não houver uma cor
     // explícita coletada do Revit. A paleta de categorias fica apenas na UI.
     const colorHex = (elemId && ELEMENT_COLORS[elemId]) ? ELEMENT_COLORS[elemId] : null;
+    // eletroduto sem cor própria (o Revit pinta por filtro): usa a cor pelo nome do tipo, igual às conexões
+    if(!colorHex && /^condu[ií]tes?$/i.test(cat.replace(/_/g,' ').trim())){
+      const nmT=srcName.toLowerCase(), cores=[[/amarel/,0xffff00],[/laranja|refor/,0xff8040],[/azul/,0x0a7cda],[/pead|preto/,0x252525],[/cabo.?pp/,0xc0c0c0],[/led/,0xff0080]];
+      for(const [re,cor] of cores){ if(re.test(nmT)){ const mt=obj.material.clone(); mt.color=new THREE.Color(cor); if(mt.map) mt.map=null; obj.material=mt; break; } }
+    }
     if(colorHex){
       // como na planta: corpo branco e as arestas na cor do modelo de vista
       const mat = obj.material.clone();
